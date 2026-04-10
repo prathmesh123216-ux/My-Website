@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prathmesh Portfolio</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+<body class="bg-gray-900 text-white overflow-x-hidden">
+
+<!-- Navbar -->
+<header class="bg-gray-950 p-4 flex justify-between max-w-6xl mx-auto">
+    <h1 class="text-cyan-400 font-bold text-xl">Prathmesh</h1>
+    <div>
+        <a href="#" class="mx-2 hover:text-cyan-400">Home</a>
+        <a href="#contact" class="mx-2 hover:text-cyan-400">Contact</a>
+    </div>
+</header>
+
+<!-- Hero -->
+<section class="text-center py-10 max-w-4xl mx-auto">
+    <h2 class="text-3xl font-bold">Hi, I'm <span class="text-cyan-400">Prathmesh</span></h2>
+    <p class="text-gray-400 mt-2">Data Science & Cyber Security Enthusiast</p>
+</section>
+
+<!-- Contact Cards -->
+<section id="contact" class="max-w-5xl mx-auto px-4">
+    <h3 class="text-center text-xl text-cyan-400 mb-6">Connect With Me</h3>
+
+    <div class="grid md:grid-cols-3 gap-4">
+
+        <!-- Instagram -->
+        <a href="https://www.instagram.com/aayu_sonar" target="_blank"
+        class="bg-gray-800 p-5 rounded-xl text-center hover:bg-pink-600 transition">
+            <i class="fa-brands fa-instagram text-2xl mb-2"></i>
+            <p>@aayu_sonar</p>
+        </a>
+
+        <!-- GitHub -->
+        <a href="https://github.com/prathmesh123216-ux" target="_blank"
+        class="bg-gray-800 p-5 rounded-xl text-center hover:bg-gray-700 transition">
+            <i class="fa-brands fa-github text-2xl mb-2"></i>
+            <p>GitHub</p>
+        </a>
+
+        <!-- Email -->
+        <a href="mailto:prathmesh123216@gmail.com"
+        class="bg-gray-800 p-5 rounded-xl text-center hover:bg-cyan-600 transition">
+            <i class="fa-solid fa-envelope text-2xl mb-2"></i>
+            <p>Email</p>
+        </a>
+
+    </div>
+
+    <!-- WhatsApp -->
+    <div class="flex justify-center mt-6">
+        <a href="https://wa.me/918815685143" target="_blank"
+        class="bg-green-500 px-6 py-2 rounded-full hover:bg-green-600 flex items-center gap-2">
+            <i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp
+        </a>
+    </div>
+</section>
+
+<!-- Form -->
+<section class="max-w-md mx-auto mt-10 px-4">
+    <h3 class="text-center text-xl text-cyan-400 mb-4">Send Message</h3>
+
+    <form action="submit" id="ContactForm" class="bg-gray-800 p-6 rounded-xl space-y-3">
+        <input type="text" placeholder="Name" class="w-full p-2 rounded bg-gray-900" required>
+        <input type="email" placeholder="Email" class="w-full p-2 rounded bg-gray-900" required>
+        <input type="number" placeholder="Phone" class="w-full p-2 rounded bg-gray-900" required>
+        <textarea placeholder="Message" class="w-full p-2 rounded bg-gray-900" required></textarea>
+
+        <button class="bg-cyan-500 w-full py-2 rounded hover:bg-cyan-600" type="submit">Send</button>
+    </form>
+</section>
+
+<!-- Footer -->
+<footer class="text-center mt-10 p-4 bg-gray-950 text-gray-500">
+    © 2026 Prathmesh
+</footer>
+
+<!-- JS -->
+<script>
+document.getElementById("ContactForm").addEventListener("submit", async function(e){
+    e.preventDefault();
+
+    const inputs = document.querySelectorAll("input, textarea");
+
+    const data = {
+        name: inputs[0].value,
+        email: inputs[1].value,
+        phone: inputs[2].value,
+        message: inputs[3].value
+    };
+
+    const res = await fetch("/submit", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify(data)
+    });
+
+    const result = await res.json();
+    alert(result.message);
+
+    document.getElementById("contactForm").reset();
+});
+</script>
+
+</body>
+</html>
